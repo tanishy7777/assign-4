@@ -68,14 +68,14 @@ int sys_sleep(void)
     acquire(&tickslock);
 
     ticks0 = ticks;
-
+    proc -> sleepTime = n;
+    sleep(&ticks, &tickslock);
+    
     while(ticks - ticks0 < n){
         if(proc->killed){
             release(&tickslock);
             return -1;
         }
-
-        sleep(&ticks, &tickslock);
     }
 
     release(&tickslock);

@@ -68,6 +68,7 @@ struct proc {
     struct inode*   cwd;            // Current directory
     char            name[16];       // Process name (debugging)
     int             nsys;           // No. of syscalls
+    int             sleepTime;      // If non-zero, sleep for these many ticks
 };
 
 // Process memory is laid out contiguously, low addresses first:

@@ -459,15 +459,37 @@ static void wakeup1(void *chan)
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
         if(p->state == SLEEPING && p->chan == chan) {
             p->state = RUNNABLE;
+            cprintf("Waking up process in wkeup1 %d %s \n", p->pid,p -> name);
+        }
+    }
+}
+
+static void wakeup2(void *chan)
+{
+    struct proc *p;
+
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
+        if(p->state == SLEEPING && p->chan == chan) {
+            if(p -> sleepTime > 0){
+                p->sleepTime--;
+                cprintf("sleeptime of process %d is %d \n", p->pid, p->sleepTime);
+            }else{
+                p->state = RUNNABLE;
+                cprintf("Waking up process %d %s \n", p->pid,p -> name);
+            }
         }
     }
 }
 
 // Wake up all processes sleeping on chan.
 void wakeup(void *chan)
-{
+{   
     acquire(&ptable.lock);
-    wakeup1(chan);
+    if(chan == &ticks){
+        wakeup2(chan);
+    }else{
+        wakeup1(chan);
+    }
     release(&ptable.lock);
 }
 

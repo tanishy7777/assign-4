@@ -5,8 +5,8 @@ build/initcode.o:     file format elf32-littlearm
 Disassembly of section .text:
 
 00000000 <start>:
-   0:	e59f1024 	ldr	r1, [pc, #36]	; 2c <argv+0x8>
-   4:	e59f2024 	ldr	r2, [pc, #36]	; 30 <argv+0xc>
+   0:	e59f1024 	ldr	r1, [pc, #36]	@ 2c <argv+0x8>
+   4:	e59f2024 	ldr	r2, [pc, #36]	@ 30 <argv+0xc>
    8:	e3a00007 	mov	r0, #7
    c:	ef000000 	svc	0x00000000
 
