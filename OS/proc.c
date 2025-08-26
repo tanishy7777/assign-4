@@ -43,6 +43,13 @@ void pinit(void)
     initlock(&ptable.lock, "ptable");
 }
 
+#define RAND_MAX 0x7fffffff
+uint rseed = 0;
+
+uint rand() {
+    return rseed = (rseed * 1103515245 + 12345) & RAND_MAX;
+}
+
 //PAGEBREAK: 32
 // Look in the process table for an UNUSED proc.
 // If found, change state to EMBRYO and initialize
@@ -459,7 +466,6 @@ static void wakeup1(void *chan)
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
         if(p->state == SLEEPING && p->chan == chan) {
             p->state = RUNNABLE;
-            cprintf("Waking up process in wkeup1 %d %s \n", p->pid,p -> name);
         }
     }
 }
@@ -472,10 +478,8 @@ static void wakeup2(void *chan)
         if(p->state == SLEEPING && p->chan == chan) {
             if(p -> sleepTime > 0){
                 p->sleepTime--;
-                cprintf("sleeptime of process %d is %d \n", p->pid, p->sleepTime);
             }else{
                 p->state = RUNNABLE;
-                cprintf("Waking up process %d %s \n", p->pid,p -> name);
             }
         }
     }
