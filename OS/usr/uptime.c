@@ -1,6 +1,7 @@
 #include "types.h"
 #include "stat.h"
 #include "user.h"
+#include "param.h"
 
 int
 main(int argc, char *argv[])
@@ -11,6 +12,6 @@ main(int argc, char *argv[])
     }
 
     int xticks = uptime();
-    printf(1,"Amount of time since boot: %d seconds \n",(xticks/10));
+    printf(1,"Amount of time since boot: %d seconds \n",(xticks/HZ));
     exit();
 }
