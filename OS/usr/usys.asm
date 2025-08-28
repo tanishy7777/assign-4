@@ -245,3 +245,25 @@ Disassembly of section .text:
  30c:	ef000000 	svc	0x00000000
  310:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
  314:	e12fff1e 	bx	lr
+
+00000318 <srand>:
+ 318:	e52d4004 	push	{r4}		@ (str r4, [sp, #-4]!)
+ 31c:	e1a04003 	mov	r4, r3
+ 320:	e1a03002 	mov	r3, r2
+ 324:	e1a02001 	mov	r2, r1
+ 328:	e1a01000 	mov	r1, r0
+ 32c:	e3a00017 	mov	r0, #23
+ 330:	ef000000 	svc	0x00000000
+ 334:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
+ 338:	e12fff1e 	bx	lr
+
+0000033c <setticket>:
+ 33c:	e52d4004 	push	{r4}		@ (str r4, [sp, #-4]!)
+ 340:	e1a04003 	mov	r4, r3
+ 344:	e1a03002 	mov	r3, r2
+ 348:	e1a02001 	mov	r2, r1
+ 34c:	e1a01000 	mov	r1, r0
+ 350:	e3a00018 	mov	r0, #24
+ 354:	ef000000 	svc	0x00000000
+ 358:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
+ 35c:	e12fff1e 	bx	lr

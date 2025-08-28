@@ -6,7 +6,7 @@
 #include "arm.h"
 #include "proc.h"
 #include "spinlock.h"
-
+#include "pstat.h"
 //
 // Process initialization:
 // process initialize is somewhat tricky.
@@ -24,6 +24,12 @@
 // between two processes, but instead, between the scheduler. Think of scheduler
 // as the idle process.
 //
+
+struct {
+    struct spinlock lock;
+    struct pstat statp;
+} proc_stat;
+
 struct {
     struct spinlock lock;
     struct proc proc[NPROC];
@@ -43,6 +49,11 @@ void pinit(void)
     initlock(&ptable.lock, "ptable");
 }
 
+void sinit(void)
+{
+    initlock(&proc_stat.lock, "pstat");
+}
+
 #define RAND_MAX 0x7fffffff
 uint rseed = 0;
 
@@ -55,18 +66,97 @@ uint rand() {
 // If found, change state to EMBRYO and initialize
 // state required to run in the kernel.
 // Otherwise return 0.
-static struct proc* allocproc(void)
+int getIndexStat(int pid){
+    for(int i = 0; i < NPROC; i++){
+        if(proc_stat.statp.inuse[i] == 1 && proc_stat.statp.pid[i] == pid){
+            return i;
+        }
+    }
+    return -1;
+}
+
+void procStatRemover(int pid){
+    acquire(&proc_stat.lock);
+    int statIndex = getIndexStat(pid);
+    if(statIndex == -1){
+        panic("Process not found in pstat");
+    }
+    proc_stat.statp.inuse[statIndex] = 0;
+    release(&proc_stat.lock);
+}
+
+struct proc *hold_lottery(int total_tickets) {
+
+    uint random_number = rand();    // This number is between 0->4 billion
+    uint winner_ticket_number = random_number % total_tickets; // Ensure that it is less than total number of tickets.
+    int accumulator = 0;
+    struct proc *p;
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
+        if(p->state != RUNNABLE) {
+            continue;
+        }
+        int index = p - ptable.proc;
+        accumulator += proc_stat.statp.tickets[index];
+        if(proc_stat.statp.boostsleft[index] > 0){
+            accumulator += proc_stat.statp.tickets[index];
+            proc_stat.statp.boostsleft[index]--;
+        }
+        if(accumulator > winner_ticket_number) {
+            proc_stat.statp.runticks[index]++;
+            return p;
+        }
+    }
+    return 0;
+
+    // pick the winning process from ptable.
+    // return winner.
+}
+
+struct proc* lottery(){
+    struct proc *p;
+    int total_tickets = 0;
+
+    acquire(&proc_stat.lock);
+
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
+        // cprintf("Process %d state %d\n", p->pid, p->state);
+        if(p->state == RUNNABLE) {
+            cprintf("Process %d with %d tickets\n", p->pid, proc_stat.statp.tickets[p - ptable.proc]);
+            total_tickets += proc_stat.statp.tickets[p - ptable.proc];
+            if(proc_stat.statp.boostsleft[p - ptable.proc] > 0){
+                total_tickets += proc_stat.statp.tickets[p - ptable.proc];
+            }
+        }
+
+        if(p-> state == SLEEPING){
+            proc_stat.statp.boostsleft[p - ptable.proc]++;
+        }
+    }
+    if(total_tickets <= 0){
+        // cprintf("No RUNNABLE process found\n");
+        release(&proc_stat.lock);
+        return 0;
+    }
+    
+    struct proc *winner = hold_lottery(total_tickets);
+    cprintf("Winner Process %d\n", winner->pid);
+    release(&proc_stat.lock);
+
+    return winner;
+}
+
+
+
+static struct proc* allocproc(int pid)
 {
     struct proc *p;
     char *sp;
-
     acquire(&ptable.lock);
 
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
         if(p->state == UNUSED) {
             goto found;
         }
-
     }
 
     release(&ptable.lock);
@@ -76,12 +166,30 @@ static struct proc* allocproc(void)
     p->state = EMBRYO;
     p->pid = nextpid++;
     p->nsys = 0;
-    // cprintf("Process created with %d syscalls", p->nsys);
     release(&ptable.lock);
+
+    acquire(&proc_stat.lock);
+    int idx = p - ptable.proc;
+    proc_stat.statp.inuse[idx] = 1;
+    proc_stat.statp.pid[idx] = p->pid;
+    if(pid == 0){
+        proc_stat.statp.tickets[idx] = 1;
+    }else{
+        int statIndex = getIndexStat(pid);
+        if(statIndex == -1){
+            panic("Parent process not found in pstat");
+        }
+        proc_stat.statp.tickets[idx] = proc_stat.statp.tickets[statIndex];
+    }
+    proc_stat.statp.runticks[idx] = 0;
+    proc_stat.statp.boostsleft[idx] = 0;
+    // cprintf("Process created with %d syscalls", p->nsys);
+    release(&proc_stat.lock);
 
     // Allocate kernel stack.
     if((p->kstack = alloc_page ()) == 0){
         p->state = UNUSED;
+        procStatRemover(p->pid);
         return 0;
     }
 
@@ -128,7 +236,7 @@ void userinit(void)
     struct proc *p;
     extern char _binary_initcode_start[], _binary_initcode_size[];
 
-    p = allocproc();
+    p = allocproc(0);
     initproc = p;
 
     if((p->pgdir = kpt_alloc()) == NULL) {
@@ -191,7 +299,7 @@ int fork(void)
     struct proc *np;
 
     // Allocate process.
-    if((np = allocproc()) == 0) {
+    if((np = allocproc(proc->pid)) == 0) {
         return -1;
     }
 
@@ -200,6 +308,7 @@ int fork(void)
         free_page(np->kstack);
         np->kstack = 0;
         np->state = UNUSED;
+        procStatRemover(np->pid);
         return -1;
     }
 
@@ -303,7 +412,7 @@ int wait(void)
                 p->name[0] = 0;
                 p->killed = 0;
                 release(&ptable.lock);
-
+                procStatRemover(pid);
                 return pid;
             }
         }
@@ -354,6 +463,29 @@ void scheduler(void)
             swtch(&cpu->scheduler, proc->context);
             // Process is done running for now.
             // It should have changed its p->state before coming back.
+            proc = 0;
+        }
+
+        release(&ptable.lock);
+    }
+}
+
+void lottery_scheduler(void)
+{
+    struct proc *p;
+
+    for(;;){
+        // Enable interrupts on this processor.
+        sti();
+
+        // Loop over process table looking for process to run.
+        acquire(&ptable.lock);
+        p = lottery();
+        if (p) {
+            proc = p;
+            switchuvm(p);
+            p->state = RUNNING;
+            swtch(&cpu->scheduler, proc->context);
             proc = 0;
         }
 
@@ -590,4 +722,38 @@ void disproc(void)
     }
 
     // show_callstk("procdump: \n");
+}
+
+void srand(uint seed) {
+    rseed = seed;
+    cprintf("Random seed set to %d\n", rseed);
+}
+
+int setticket(int tickets,int pid) {
+    if(tickets < 1) {
+        cprintf("Number of tickets must be greater than 0\n");
+        return -1;
+    }
+
+    for(int i = 0; i < NPROC; i++) {
+        if(proc_stat.statp.inuse[i] == 1 && proc_stat.statp.pid[i] == pid) {
+            break;
+        }
+        if(i == NPROC - 1) {
+            cprintf("Process with pid %d not found\n", pid);
+            return -1;
+        }
+    }
+
+    acquire(&proc_stat.lock);
+    int statIndex = getIndexStat(pid);
+    if(statIndex == -1){
+        release(&proc_stat.lock);
+        panic("Process not found in pstat");
+    }   
+    proc_stat.statp.tickets[statIndex] = tickets;
+      
+    release(&proc_stat.lock);
+    cprintf("Process with pid : %d now has %d tickets\n", pid, tickets);
+    return 0;
 }

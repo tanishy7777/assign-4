@@ -25,6 +25,8 @@ UPROGS=\
 	_uptime\
 	_pause\
 	_ps\
+	_srand\
+	_setticket\
 
 all: $(FS_IMAGE)
 

@@ -62,23 +62,6 @@ int fork1(void);  // Fork but panics on failure.
 void panic(char*);
 struct cmd *parsecmd(char*);
 
-char*
-fmtname(char *path)
-{
-    static char buf[DIRSIZ+1];
-    char *p;
-    
-    for(p=path+strlen(path); p >= path && *p != '/'; p--)
-        ;
-    p++;
-    
-    if(strlen(p) >= DIRSIZ)
-        return p;
-    memmove(buf, p, strlen(p));
-    memset(buf+strlen(p), 0, DIRSIZ-strlen(p));
-    return buf;
-}
-
 int
 getcompletions(char* prefix, struct completion* comp)
 {
@@ -121,18 +104,6 @@ getcompletions(char* prefix, struct completion* comp)
     }
     
     close(fd);
-    
-    if(comp->count > 1) {
-        comp->longest_common = strlen(comp->names[0]);
-        for(int i = 1; i < comp->count; i++) {
-            int j;
-            for(j = 0; j < comp->longest_common && comp->names[0][j] == comp->names[i][j]; j++)
-                ;
-            comp->longest_common = j;
-        }
-    } else if(comp->count == 1) {
-        comp->longest_common = strlen(comp->names[0]);
-    }
     
     return comp->count;
 }

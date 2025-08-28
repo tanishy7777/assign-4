@@ -23,6 +23,8 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 void disproc(void);
+void srand(uint);
+void setticket(int, int);
 
 // ulib.c
 int stat(char*, struct stat*);

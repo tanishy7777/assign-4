@@ -39,7 +39,7 @@ void kmain (void)
     uart_enable_rx ();			// interrupt for uart
     consoleinit ();				// console
     pinit ();					// process (locks)
-
+    sinit ();                  // pstat lock
     binit ();					// buffer cache
     fileinit ();				// file table
     iinit ();					// inode cache
@@ -50,5 +50,6 @@ void kmain (void)
     sti ();
 
     userinit();					// first user process
-    scheduler();				// start running processes
+    // scheduler();				// start running processes
+    lottery_scheduler();        // start running processes
 }

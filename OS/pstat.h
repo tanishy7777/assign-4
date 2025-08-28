@@ -1,3 +1,6 @@
+#ifndef PSTAT_H
+#define PSTAT_H
+
 #include "param.h"
 
 struct pstat {
@@ -7,3 +10,5 @@ struct pstat {
   int runticks[NPROC];  // total number of timer ticks this process has been scheduled
   int boostsleft[NPROC]; // how many more ticks will this process be boosted?
 };
+
+#endif // PSTAT_H

@@ -100,3 +100,30 @@ int sys_disproc(void) {
     disproc();
     return 0;
 }
+
+int sys_srand(void) {
+    uint seed;
+    if(argint(0, (int*)&seed) < 0) {
+        return -1;
+    }
+    srand(seed);
+    return 0;
+}
+
+int sys_setticket(void) {
+    int tickets;
+    int pid;
+    if(argint(0, &tickets) < 0) {
+        return -1;
+    }
+    if(argint(1, &pid) < 0) {
+        return -1;
+    }
+
+    if(tickets < 0) {
+        cprintf("Number of tickets must be greater than 0\n");
+        return -1;
+    }
+
+    return setticket(tickets,pid);
+}
