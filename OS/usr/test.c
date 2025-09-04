@@ -9,11 +9,12 @@
 int
 main(int argc, char *argv[])
 {
+    srand(42);
+
     int pidA = fork();
     if(pidA == 0){
         printf(1, "Child A starting\n");
-        while (1) {
-        }
+        while (1) {}
     }
     else if (pidA < 0) {
         printf(1, "Fork failed!\n");
@@ -26,8 +27,7 @@ main(int argc, char *argv[])
     int pidB = fork();
     if(pidB == 0){
         printf(1, "Child B starting\n");
-        while (1) {
-        }
+        while (1) {}
     }
     else if (pidB < 0) {
         printf(1, "Fork failed!\n");

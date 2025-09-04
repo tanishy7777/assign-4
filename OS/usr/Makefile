@@ -29,6 +29,7 @@ UPROGS=\
 	_setticket\
 	_test\
 	_test_sleep\
+	_test_io\
 
 all: $(FS_IMAGE)
 
