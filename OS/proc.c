@@ -757,21 +757,21 @@ int setticket(int tickets,int pid) {
     return 0;
 }
 
-int getpinfo(struct pstat *procstat) {
+int getpinfo(struct pstat **procstat) {
     if (procstat == NULL) {
         cprintf("pstate invalid");
         return -1;
     }
 
-    procstat = &(proc_stat.statp);
-    cprintf("Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
-    for(int i=0; i<NPROC; i++){
-        if(proc_stat.statp.inuse[i] == 0) {
-            continue;
-        }
-        cprintf("%d\t%d\t\t%d\t\t%d\t\t%d\n", proc_stat.statp.inuse[i], proc_stat.statp.pid[i], proc_stat.statp.tickets[i], proc_stat.statp.runticks[i], proc_stat.statp.boostsleft[i]);
-
-    }
+    **procstat = proc_stat.statp;
+//    cprintf("Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
+//    for(int i=0; i<NPROC; i++){
+//        if(procstat->inuse[i] == 0) {
+//            continue;
+//        }
+//        cprintf("%d\t%d\t\t%d\t\t%d\t\t%d\n", procstat->inuse[i], procstat->pid[i], procstat->tickets[i], procstat->runticks[i], procstat->boostsleft[i]);
+//
+//    }
 
     return 0;
 }

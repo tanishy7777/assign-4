@@ -143,7 +143,7 @@ void            yield(void);
 void            disproc(void);
 void            srand(uint);
 int             setticket(int,int);
-int             getpinfo(struct pstat*);
+int             getpinfo(struct pstat**);
 
 // swtch.S
 void            swtch(struct context**, struct context*);

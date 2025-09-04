@@ -133,5 +133,17 @@ int sys_getpinfo(void) {
     struct pstat *ps;
     if (argptr(0, (char**) &ps, sizeof(*ps)) < 0)
         return -1;
-    return getpinfo(ps);
+    
+    int ret = getpinfo(&ps);
+//    cprintf("Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
+//    for(int i=0; i<NPROC; i++){
+//        if(ps->inuse[i] == 0) {
+//            continue;
+//        }
+//        cprintf("%d\t%d\t\t%d\t\t%d\t\t%d\n", ps->inuse[i], ps->pid[i], ps->tickets[i], ps->runticks[i], ps->boostsleft[i]);
+//
+//    }
+
+
+    return ret;
 }

@@ -13,8 +13,7 @@ main(int argc, char *argv[])
     if(pidA == 0){
         printf(1, "Child A\n");
         wait() ;
-        while(1){
-        }
+        for (int i = 0; i < 1e8; i++);
         exit();
     }
     else if (pidA < 0) {
@@ -29,8 +28,7 @@ main(int argc, char *argv[])
     if(pidB == 0){
         printf(1, "Child B\n");
         wait();
-        while(1){
-        }
+        for (int i = 0; i < 1e8; i++);
         exit();
     }
     else if (pidB < 0) {
@@ -54,19 +52,23 @@ main(int argc, char *argv[])
     printf(1, "Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
     for(int i=0; i<NPROC; i++){
         if(ps.inuse[i] == 0) {
-            //   printf(1,"Here\n");
             continue;
         }
+        if (ps.pid[i] == pidA) a_runt = ps.runticks[i];
+        if (ps.pid[i] == pidB) b_runt = ps.runticks[i];
         printf(1, "%d\t%d\t\t%d\t\t%d\t\t%d\n", ps.inuse[i], ps.pid[i], ps.tickets[i], ps.runticks[i], ps.boostsleft[i]);
+
     }
 
     if (a_runt > 0) {
         float ratio = (float)b_runt / (float)a_runt;
-        printf(1, "observed ratio B/A = %f (expected ~4.0)\n", ratio);
+        int whole = (int)ratio;
+        int fraction = (int)((ratio - whole) * 100);
+        printf(1, "observed ratio B/A = %d %d (expected ~4.0)\n", whole, fraction);
     } else {
         printf(1, "A ran 0 ticks (something wrong)\n");
     }
-    disproc();
+//    disproc();
 
     kill(pidA);
     kill(pidB);
