@@ -27,6 +27,7 @@ UPROGS=\
 	_ps\
 	_srand\
 	_setticket\
+	_test\
 
 all: $(FS_IMAGE)
 

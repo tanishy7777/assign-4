@@ -6,6 +6,7 @@
 #include "defs.h"
 #include "memlayout.h"
 #include "spinlock.h"
+#include "proc.h"
 
 // A SP804 has two timers, we only use the first one, and as perodic timer
 
@@ -56,6 +57,12 @@ void isr_timer (struct trapframe *tp, int irq_idx)
     wakeup(&ticks);
     release(&tickslock);
     ack_timer();
+
+    if (proc && proc->state == RUNNING) {
+        if ( (tp->spsr & MODE_MASK) == USR_MODE ) {
+            yield();
+        }
+    }
 }
 
 // a short delay, use timer 1 as the source
