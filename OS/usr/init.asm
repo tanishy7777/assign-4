@@ -27,7 +27,7 @@ Disassembly of section .text:
       4c:	eb0001ef 	bl	810 <dup>
       50:	e59f1088 	ldr	r1, [pc, #136]	@ e0 <main+0xe0>
       54:	e3a00001 	mov	r0, #1
-      58:	eb000290 	bl	aa0 <printf>
+      58:	eb000299 	bl	ac4 <printf>
       5c:	eb00015b 	bl	5d0 <fork>
       60:	e50b0008 	str	r0, [fp, #-8]
       64:	e51b3008 	ldr	r3, [fp, #-8]
@@ -35,7 +35,7 @@ Disassembly of section .text:
       6c:	aa000003 	bge	80 <main+0x80>
       70:	e59f106c 	ldr	r1, [pc, #108]	@ e4 <main+0xe4>
       74:	e3a00001 	mov	r0, #1
-      78:	eb000288 	bl	aa0 <printf>
+      78:	eb000291 	bl	ac4 <printf>
       7c:	eb00015c 	bl	5f4 <exit>
       80:	e51b3008 	ldr	r3, [fp, #-8]
       84:	e3530000 	cmp	r3, #0
@@ -45,11 +45,11 @@ Disassembly of section .text:
       94:	eb000195 	bl	6f0 <exec>
       98:	e59f1050 	ldr	r1, [pc, #80]	@ f0 <main+0xf0>
       9c:	e3a00001 	mov	r0, #1
-      a0:	eb00027e 	bl	aa0 <printf>
+      a0:	eb000287 	bl	ac4 <printf>
       a4:	eb000152 	bl	5f4 <exit>
       a8:	e59f1044 	ldr	r1, [pc, #68]	@ f4 <main+0xf4>
       ac:	e3a00001 	mov	r0, #1
-      b0:	eb00027a 	bl	aa0 <printf>
+      b0:	eb000283 	bl	ac4 <printf>
       b4:	eb000157 	bl	618 <wait>
       b8:	e50b000c 	str	r0, [fp, #-12]
       bc:	e51b300c 	ldr	r3, [fp, #-12]
@@ -60,13 +60,13 @@ Disassembly of section .text:
       d0:	e1520003 	cmp	r2, r3
       d4:	1afffff3 	bne	a8 <main+0xa8>
       d8:	eaffffdc 	b	50 <main+0x50>
-      dc:	00001160 	.word	0x00001160
-      e0:	00001168 	.word	0x00001168
-      e4:	0000117c 	.word	0x0000117c
-      e8:	000011bc 	.word	0x000011bc
-      ec:	0000115c 	.word	0x0000115c
-      f0:	00001190 	.word	0x00001190
-      f4:	000011a8 	.word	0x000011a8
+      dc:	00001184 	.word	0x00001184
+      e0:	0000118c 	.word	0x0000118c
+      e4:	000011a0 	.word	0x000011a0
+      e8:	000011e0 	.word	0x000011e0
+      ec:	00001180 	.word	0x00001180
+      f0:	000011b4 	.word	0x000011b4
+      f4:	000011cc 	.word	0x000011cc
 
 000000f8 <strcpy>:
       f8:	e52db004 	push	{fp}		@ (str fp, [sp, #-4]!)
@@ -660,543 +660,554 @@ Disassembly of section .text:
      928:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
      92c:	e12fff1e 	bx	lr
 
-00000930 <putc>:
-     930:	e92d4800 	push	{fp, lr}
-     934:	e28db004 	add	fp, sp, #4
-     938:	e24dd008 	sub	sp, sp, #8
-     93c:	e50b0008 	str	r0, [fp, #-8]
-     940:	e1a03001 	mov	r3, r1
-     944:	e54b3009 	strb	r3, [fp, #-9]
-     948:	e24b3009 	sub	r3, fp, #9
-     94c:	e3a02001 	mov	r2, #1
-     950:	e1a01003 	mov	r1, r3
-     954:	e51b0008 	ldr	r0, [fp, #-8]
-     958:	ebffff49 	bl	684 <write>
-     95c:	e1a00000 	nop			@ (mov r0, r0)
-     960:	e24bd004 	sub	sp, fp, #4
-     964:	e8bd8800 	pop	{fp, pc}
+00000930 <getpinfo>:
+     930:	e52d4004 	push	{r4}		@ (str r4, [sp, #-4]!)
+     934:	e1a04003 	mov	r4, r3
+     938:	e1a03002 	mov	r3, r2
+     93c:	e1a02001 	mov	r2, r1
+     940:	e1a01000 	mov	r1, r0
+     944:	e3a00019 	mov	r0, #25
+     948:	ef000000 	svc	0x00000000
+     94c:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
+     950:	e12fff1e 	bx	lr
 
-00000968 <printint>:
-     968:	e92d4800 	push	{fp, lr}
-     96c:	e28db004 	add	fp, sp, #4
-     970:	e24dd030 	sub	sp, sp, #48	@ 0x30
-     974:	e50b0028 	str	r0, [fp, #-40]	@ 0xffffffd8
-     978:	e50b102c 	str	r1, [fp, #-44]	@ 0xffffffd4
-     97c:	e50b2030 	str	r2, [fp, #-48]	@ 0xffffffd0
-     980:	e50b3034 	str	r3, [fp, #-52]	@ 0xffffffcc
-     984:	e3a03000 	mov	r3, #0
-     988:	e50b300c 	str	r3, [fp, #-12]
-     98c:	e51b3034 	ldr	r3, [fp, #-52]	@ 0xffffffcc
-     990:	e3530000 	cmp	r3, #0
-     994:	0a000008 	beq	9bc <printint+0x54>
-     998:	e51b302c 	ldr	r3, [fp, #-44]	@ 0xffffffd4
-     99c:	e3530000 	cmp	r3, #0
-     9a0:	aa000005 	bge	9bc <printint+0x54>
-     9a4:	e3a03001 	mov	r3, #1
-     9a8:	e50b300c 	str	r3, [fp, #-12]
-     9ac:	e51b302c 	ldr	r3, [fp, #-44]	@ 0xffffffd4
-     9b0:	e2633000 	rsb	r3, r3, #0
-     9b4:	e50b3010 	str	r3, [fp, #-16]
-     9b8:	ea000001 	b	9c4 <printint+0x5c>
+00000954 <putc>:
+     954:	e92d4800 	push	{fp, lr}
+     958:	e28db004 	add	fp, sp, #4
+     95c:	e24dd008 	sub	sp, sp, #8
+     960:	e50b0008 	str	r0, [fp, #-8]
+     964:	e1a03001 	mov	r3, r1
+     968:	e54b3009 	strb	r3, [fp, #-9]
+     96c:	e24b3009 	sub	r3, fp, #9
+     970:	e3a02001 	mov	r2, #1
+     974:	e1a01003 	mov	r1, r3
+     978:	e51b0008 	ldr	r0, [fp, #-8]
+     97c:	ebffff40 	bl	684 <write>
+     980:	e1a00000 	nop			@ (mov r0, r0)
+     984:	e24bd004 	sub	sp, fp, #4
+     988:	e8bd8800 	pop	{fp, pc}
+
+0000098c <printint>:
+     98c:	e92d4800 	push	{fp, lr}
+     990:	e28db004 	add	fp, sp, #4
+     994:	e24dd030 	sub	sp, sp, #48	@ 0x30
+     998:	e50b0028 	str	r0, [fp, #-40]	@ 0xffffffd8
+     99c:	e50b102c 	str	r1, [fp, #-44]	@ 0xffffffd4
+     9a0:	e50b2030 	str	r2, [fp, #-48]	@ 0xffffffd0
+     9a4:	e50b3034 	str	r3, [fp, #-52]	@ 0xffffffcc
+     9a8:	e3a03000 	mov	r3, #0
+     9ac:	e50b300c 	str	r3, [fp, #-12]
+     9b0:	e51b3034 	ldr	r3, [fp, #-52]	@ 0xffffffcc
+     9b4:	e3530000 	cmp	r3, #0
+     9b8:	0a000008 	beq	9e0 <printint+0x54>
      9bc:	e51b302c 	ldr	r3, [fp, #-44]	@ 0xffffffd4
-     9c0:	e50b3010 	str	r3, [fp, #-16]
-     9c4:	e3a03000 	mov	r3, #0
-     9c8:	e50b3008 	str	r3, [fp, #-8]
-     9cc:	e51b2030 	ldr	r2, [fp, #-48]	@ 0xffffffd0
-     9d0:	e51b3010 	ldr	r3, [fp, #-16]
-     9d4:	e1a01002 	mov	r1, r2
-     9d8:	e1a00003 	mov	r0, r3
-     9dc:	eb0001d5 	bl	1138 <__aeabi_uidivmod>
-     9e0:	e1a03001 	mov	r3, r1
-     9e4:	e1a01003 	mov	r1, r3
-     9e8:	e51b3008 	ldr	r3, [fp, #-8]
-     9ec:	e2832001 	add	r2, r3, #1
-     9f0:	e50b2008 	str	r2, [fp, #-8]
-     9f4:	e59f20a0 	ldr	r2, [pc, #160]	@ a9c <printint+0x134>
-     9f8:	e7d22001 	ldrb	r2, [r2, r1]
-     9fc:	e2433004 	sub	r3, r3, #4
-     a00:	e083300b 	add	r3, r3, fp
-     a04:	e543201c 	strb	r2, [r3, #-28]	@ 0xffffffe4
-     a08:	e51b3030 	ldr	r3, [fp, #-48]	@ 0xffffffd0
-     a0c:	e1a01003 	mov	r1, r3
-     a10:	e51b0010 	ldr	r0, [fp, #-16]
-     a14:	eb00018a 	bl	1044 <__udivsi3>
-     a18:	e1a03000 	mov	r3, r0
-     a1c:	e50b3010 	str	r3, [fp, #-16]
-     a20:	e51b3010 	ldr	r3, [fp, #-16]
-     a24:	e3530000 	cmp	r3, #0
-     a28:	1affffe7 	bne	9cc <printint+0x64>
-     a2c:	e51b300c 	ldr	r3, [fp, #-12]
-     a30:	e3530000 	cmp	r3, #0
-     a34:	0a00000e 	beq	a74 <printint+0x10c>
-     a38:	e51b3008 	ldr	r3, [fp, #-8]
-     a3c:	e2832001 	add	r2, r3, #1
-     a40:	e50b2008 	str	r2, [fp, #-8]
-     a44:	e2433004 	sub	r3, r3, #4
-     a48:	e083300b 	add	r3, r3, fp
-     a4c:	e3a0202d 	mov	r2, #45	@ 0x2d
-     a50:	e543201c 	strb	r2, [r3, #-28]	@ 0xffffffe4
-     a54:	ea000006 	b	a74 <printint+0x10c>
-     a58:	e24b2020 	sub	r2, fp, #32
+     9c0:	e3530000 	cmp	r3, #0
+     9c4:	aa000005 	bge	9e0 <printint+0x54>
+     9c8:	e3a03001 	mov	r3, #1
+     9cc:	e50b300c 	str	r3, [fp, #-12]
+     9d0:	e51b302c 	ldr	r3, [fp, #-44]	@ 0xffffffd4
+     9d4:	e2633000 	rsb	r3, r3, #0
+     9d8:	e50b3010 	str	r3, [fp, #-16]
+     9dc:	ea000001 	b	9e8 <printint+0x5c>
+     9e0:	e51b302c 	ldr	r3, [fp, #-44]	@ 0xffffffd4
+     9e4:	e50b3010 	str	r3, [fp, #-16]
+     9e8:	e3a03000 	mov	r3, #0
+     9ec:	e50b3008 	str	r3, [fp, #-8]
+     9f0:	e51b2030 	ldr	r2, [fp, #-48]	@ 0xffffffd0
+     9f4:	e51b3010 	ldr	r3, [fp, #-16]
+     9f8:	e1a01002 	mov	r1, r2
+     9fc:	e1a00003 	mov	r0, r3
+     a00:	eb0001d5 	bl	115c <__aeabi_uidivmod>
+     a04:	e1a03001 	mov	r3, r1
+     a08:	e1a01003 	mov	r1, r3
+     a0c:	e51b3008 	ldr	r3, [fp, #-8]
+     a10:	e2832001 	add	r2, r3, #1
+     a14:	e50b2008 	str	r2, [fp, #-8]
+     a18:	e59f20a0 	ldr	r2, [pc, #160]	@ ac0 <printint+0x134>
+     a1c:	e7d22001 	ldrb	r2, [r2, r1]
+     a20:	e2433004 	sub	r3, r3, #4
+     a24:	e083300b 	add	r3, r3, fp
+     a28:	e543201c 	strb	r2, [r3, #-28]	@ 0xffffffe4
+     a2c:	e51b3030 	ldr	r3, [fp, #-48]	@ 0xffffffd0
+     a30:	e1a01003 	mov	r1, r3
+     a34:	e51b0010 	ldr	r0, [fp, #-16]
+     a38:	eb00018a 	bl	1068 <__udivsi3>
+     a3c:	e1a03000 	mov	r3, r0
+     a40:	e50b3010 	str	r3, [fp, #-16]
+     a44:	e51b3010 	ldr	r3, [fp, #-16]
+     a48:	e3530000 	cmp	r3, #0
+     a4c:	1affffe7 	bne	9f0 <printint+0x64>
+     a50:	e51b300c 	ldr	r3, [fp, #-12]
+     a54:	e3530000 	cmp	r3, #0
+     a58:	0a00000e 	beq	a98 <printint+0x10c>
      a5c:	e51b3008 	ldr	r3, [fp, #-8]
-     a60:	e0823003 	add	r3, r2, r3
-     a64:	e5d33000 	ldrb	r3, [r3]
-     a68:	e1a01003 	mov	r1, r3
-     a6c:	e51b0028 	ldr	r0, [fp, #-40]	@ 0xffffffd8
-     a70:	ebffffae 	bl	930 <putc>
-     a74:	e51b3008 	ldr	r3, [fp, #-8]
-     a78:	e2433001 	sub	r3, r3, #1
-     a7c:	e50b3008 	str	r3, [fp, #-8]
+     a60:	e2832001 	add	r2, r3, #1
+     a64:	e50b2008 	str	r2, [fp, #-8]
+     a68:	e2433004 	sub	r3, r3, #4
+     a6c:	e083300b 	add	r3, r3, fp
+     a70:	e3a0202d 	mov	r2, #45	@ 0x2d
+     a74:	e543201c 	strb	r2, [r3, #-28]	@ 0xffffffe4
+     a78:	ea000006 	b	a98 <printint+0x10c>
+     a7c:	e24b2020 	sub	r2, fp, #32
      a80:	e51b3008 	ldr	r3, [fp, #-8]
-     a84:	e3530000 	cmp	r3, #0
-     a88:	aafffff2 	bge	a58 <printint+0xf0>
-     a8c:	e1a00000 	nop			@ (mov r0, r0)
-     a90:	e1a00000 	nop			@ (mov r0, r0)
-     a94:	e24bd004 	sub	sp, fp, #4
-     a98:	e8bd8800 	pop	{fp, pc}
-     a9c:	000011c4 	.word	0x000011c4
+     a84:	e0823003 	add	r3, r2, r3
+     a88:	e5d33000 	ldrb	r3, [r3]
+     a8c:	e1a01003 	mov	r1, r3
+     a90:	e51b0028 	ldr	r0, [fp, #-40]	@ 0xffffffd8
+     a94:	ebffffae 	bl	954 <putc>
+     a98:	e51b3008 	ldr	r3, [fp, #-8]
+     a9c:	e2433001 	sub	r3, r3, #1
+     aa0:	e50b3008 	str	r3, [fp, #-8]
+     aa4:	e51b3008 	ldr	r3, [fp, #-8]
+     aa8:	e3530000 	cmp	r3, #0
+     aac:	aafffff2 	bge	a7c <printint+0xf0>
+     ab0:	e1a00000 	nop			@ (mov r0, r0)
+     ab4:	e1a00000 	nop			@ (mov r0, r0)
+     ab8:	e24bd004 	sub	sp, fp, #4
+     abc:	e8bd8800 	pop	{fp, pc}
+     ac0:	000011e8 	.word	0x000011e8
 
-00000aa0 <printf>:
-     aa0:	e92d000e 	push	{r1, r2, r3}
-     aa4:	e92d4800 	push	{fp, lr}
-     aa8:	e28db004 	add	fp, sp, #4
-     aac:	e24dd024 	sub	sp, sp, #36	@ 0x24
-     ab0:	e50b0024 	str	r0, [fp, #-36]	@ 0xffffffdc
-     ab4:	e3a03000 	mov	r3, #0
-     ab8:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
-     abc:	e28b3008 	add	r3, fp, #8
-     ac0:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
-     ac4:	e3a03000 	mov	r3, #0
-     ac8:	e50b3010 	str	r3, [fp, #-16]
-     acc:	ea000074 	b	ca4 <printf+0x204>
-     ad0:	e59b2004 	ldr	r2, [fp, #4]
-     ad4:	e51b3010 	ldr	r3, [fp, #-16]
-     ad8:	e0823003 	add	r3, r2, r3
-     adc:	e5d33000 	ldrb	r3, [r3]
-     ae0:	e50b301c 	str	r3, [fp, #-28]	@ 0xffffffe4
-     ae4:	e51b3014 	ldr	r3, [fp, #-20]	@ 0xffffffec
-     ae8:	e3530000 	cmp	r3, #0
-     aec:	1a00000b 	bne	b20 <printf+0x80>
-     af0:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     af4:	e3530025 	cmp	r3, #37	@ 0x25
-     af8:	1a000002 	bne	b08 <printf+0x68>
-     afc:	e3a03025 	mov	r3, #37	@ 0x25
-     b00:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
-     b04:	ea000063 	b	c98 <printf+0x1f8>
-     b08:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     b0c:	e6ef3073 	uxtb	r3, r3
-     b10:	e1a01003 	mov	r1, r3
-     b14:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     b18:	ebffff84 	bl	930 <putc>
-     b1c:	ea00005d 	b	c98 <printf+0x1f8>
-     b20:	e51b3014 	ldr	r3, [fp, #-20]	@ 0xffffffec
-     b24:	e3530025 	cmp	r3, #37	@ 0x25
-     b28:	1a00005a 	bne	c98 <printf+0x1f8>
+00000ac4 <printf>:
+     ac4:	e92d000e 	push	{r1, r2, r3}
+     ac8:	e92d4800 	push	{fp, lr}
+     acc:	e28db004 	add	fp, sp, #4
+     ad0:	e24dd024 	sub	sp, sp, #36	@ 0x24
+     ad4:	e50b0024 	str	r0, [fp, #-36]	@ 0xffffffdc
+     ad8:	e3a03000 	mov	r3, #0
+     adc:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
+     ae0:	e28b3008 	add	r3, fp, #8
+     ae4:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
+     ae8:	e3a03000 	mov	r3, #0
+     aec:	e50b3010 	str	r3, [fp, #-16]
+     af0:	ea000074 	b	cc8 <printf+0x204>
+     af4:	e59b2004 	ldr	r2, [fp, #4]
+     af8:	e51b3010 	ldr	r3, [fp, #-16]
+     afc:	e0823003 	add	r3, r2, r3
+     b00:	e5d33000 	ldrb	r3, [r3]
+     b04:	e50b301c 	str	r3, [fp, #-28]	@ 0xffffffe4
+     b08:	e51b3014 	ldr	r3, [fp, #-20]	@ 0xffffffec
+     b0c:	e3530000 	cmp	r3, #0
+     b10:	1a00000b 	bne	b44 <printf+0x80>
+     b14:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     b18:	e3530025 	cmp	r3, #37	@ 0x25
+     b1c:	1a000002 	bne	b2c <printf+0x68>
+     b20:	e3a03025 	mov	r3, #37	@ 0x25
+     b24:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
+     b28:	ea000063 	b	cbc <printf+0x1f8>
      b2c:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     b30:	e3530064 	cmp	r3, #100	@ 0x64
-     b34:	1a00000a 	bne	b64 <printf+0xc4>
-     b38:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     b3c:	e5933000 	ldr	r3, [r3]
-     b40:	e1a01003 	mov	r1, r3
-     b44:	e3a03001 	mov	r3, #1
-     b48:	e3a0200a 	mov	r2, #10
-     b4c:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     b50:	ebffff84 	bl	968 <printint>
-     b54:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     b58:	e2833004 	add	r3, r3, #4
-     b5c:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
-     b60:	ea00004a 	b	c90 <printf+0x1f0>
-     b64:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     b68:	e3530078 	cmp	r3, #120	@ 0x78
-     b6c:	0a000002 	beq	b7c <printf+0xdc>
-     b70:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     b74:	e3530070 	cmp	r3, #112	@ 0x70
-     b78:	1a00000a 	bne	ba8 <printf+0x108>
-     b7c:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     b80:	e5933000 	ldr	r3, [r3]
-     b84:	e1a01003 	mov	r1, r3
-     b88:	e3a03000 	mov	r3, #0
-     b8c:	e3a02010 	mov	r2, #16
-     b90:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     b94:	ebffff73 	bl	968 <printint>
-     b98:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     b9c:	e2833004 	add	r3, r3, #4
-     ba0:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
-     ba4:	ea000039 	b	c90 <printf+0x1f0>
-     ba8:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     bac:	e3530073 	cmp	r3, #115	@ 0x73
-     bb0:	1a000018 	bne	c18 <printf+0x178>
-     bb4:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     bb8:	e5933000 	ldr	r3, [r3]
-     bbc:	e50b300c 	str	r3, [fp, #-12]
-     bc0:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     bc4:	e2833004 	add	r3, r3, #4
-     bc8:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
-     bcc:	e51b300c 	ldr	r3, [fp, #-12]
-     bd0:	e3530000 	cmp	r3, #0
-     bd4:	1a00000a 	bne	c04 <printf+0x164>
-     bd8:	e59f30f4 	ldr	r3, [pc, #244]	@ cd4 <printf+0x234>
-     bdc:	e50b300c 	str	r3, [fp, #-12]
-     be0:	ea000007 	b	c04 <printf+0x164>
-     be4:	e51b300c 	ldr	r3, [fp, #-12]
-     be8:	e5d33000 	ldrb	r3, [r3]
-     bec:	e1a01003 	mov	r1, r3
-     bf0:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     bf4:	ebffff4d 	bl	930 <putc>
-     bf8:	e51b300c 	ldr	r3, [fp, #-12]
-     bfc:	e2833001 	add	r3, r3, #1
+     b30:	e6ef3073 	uxtb	r3, r3
+     b34:	e1a01003 	mov	r1, r3
+     b38:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     b3c:	ebffff84 	bl	954 <putc>
+     b40:	ea00005d 	b	cbc <printf+0x1f8>
+     b44:	e51b3014 	ldr	r3, [fp, #-20]	@ 0xffffffec
+     b48:	e3530025 	cmp	r3, #37	@ 0x25
+     b4c:	1a00005a 	bne	cbc <printf+0x1f8>
+     b50:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     b54:	e3530064 	cmp	r3, #100	@ 0x64
+     b58:	1a00000a 	bne	b88 <printf+0xc4>
+     b5c:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     b60:	e5933000 	ldr	r3, [r3]
+     b64:	e1a01003 	mov	r1, r3
+     b68:	e3a03001 	mov	r3, #1
+     b6c:	e3a0200a 	mov	r2, #10
+     b70:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     b74:	ebffff84 	bl	98c <printint>
+     b78:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     b7c:	e2833004 	add	r3, r3, #4
+     b80:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
+     b84:	ea00004a 	b	cb4 <printf+0x1f0>
+     b88:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     b8c:	e3530078 	cmp	r3, #120	@ 0x78
+     b90:	0a000002 	beq	ba0 <printf+0xdc>
+     b94:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     b98:	e3530070 	cmp	r3, #112	@ 0x70
+     b9c:	1a00000a 	bne	bcc <printf+0x108>
+     ba0:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     ba4:	e5933000 	ldr	r3, [r3]
+     ba8:	e1a01003 	mov	r1, r3
+     bac:	e3a03000 	mov	r3, #0
+     bb0:	e3a02010 	mov	r2, #16
+     bb4:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     bb8:	ebffff73 	bl	98c <printint>
+     bbc:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     bc0:	e2833004 	add	r3, r3, #4
+     bc4:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
+     bc8:	ea000039 	b	cb4 <printf+0x1f0>
+     bcc:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     bd0:	e3530073 	cmp	r3, #115	@ 0x73
+     bd4:	1a000018 	bne	c3c <printf+0x178>
+     bd8:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     bdc:	e5933000 	ldr	r3, [r3]
+     be0:	e50b300c 	str	r3, [fp, #-12]
+     be4:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     be8:	e2833004 	add	r3, r3, #4
+     bec:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
+     bf0:	e51b300c 	ldr	r3, [fp, #-12]
+     bf4:	e3530000 	cmp	r3, #0
+     bf8:	1a00000a 	bne	c28 <printf+0x164>
+     bfc:	e59f30f4 	ldr	r3, [pc, #244]	@ cf8 <printf+0x234>
      c00:	e50b300c 	str	r3, [fp, #-12]
-     c04:	e51b300c 	ldr	r3, [fp, #-12]
-     c08:	e5d33000 	ldrb	r3, [r3]
-     c0c:	e3530000 	cmp	r3, #0
-     c10:	1afffff3 	bne	be4 <printf+0x144>
-     c14:	ea00001d 	b	c90 <printf+0x1f0>
-     c18:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     c1c:	e3530063 	cmp	r3, #99	@ 0x63
-     c20:	1a000009 	bne	c4c <printf+0x1ac>
-     c24:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     c28:	e5933000 	ldr	r3, [r3]
-     c2c:	e6ef3073 	uxtb	r3, r3
-     c30:	e1a01003 	mov	r1, r3
-     c34:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     c38:	ebffff3c 	bl	930 <putc>
-     c3c:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     c40:	e2833004 	add	r3, r3, #4
-     c44:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
-     c48:	ea000010 	b	c90 <printf+0x1f0>
-     c4c:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     c50:	e3530025 	cmp	r3, #37	@ 0x25
-     c54:	1a000005 	bne	c70 <printf+0x1d0>
-     c58:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
-     c5c:	e6ef3073 	uxtb	r3, r3
-     c60:	e1a01003 	mov	r1, r3
-     c64:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     c68:	ebffff30 	bl	930 <putc>
-     c6c:	ea000007 	b	c90 <printf+0x1f0>
-     c70:	e3a01025 	mov	r1, #37	@ 0x25
-     c74:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     c78:	ebffff2c 	bl	930 <putc>
+     c04:	ea000007 	b	c28 <printf+0x164>
+     c08:	e51b300c 	ldr	r3, [fp, #-12]
+     c0c:	e5d33000 	ldrb	r3, [r3]
+     c10:	e1a01003 	mov	r1, r3
+     c14:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     c18:	ebffff4d 	bl	954 <putc>
+     c1c:	e51b300c 	ldr	r3, [fp, #-12]
+     c20:	e2833001 	add	r3, r3, #1
+     c24:	e50b300c 	str	r3, [fp, #-12]
+     c28:	e51b300c 	ldr	r3, [fp, #-12]
+     c2c:	e5d33000 	ldrb	r3, [r3]
+     c30:	e3530000 	cmp	r3, #0
+     c34:	1afffff3 	bne	c08 <printf+0x144>
+     c38:	ea00001d 	b	cb4 <printf+0x1f0>
+     c3c:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     c40:	e3530063 	cmp	r3, #99	@ 0x63
+     c44:	1a000009 	bne	c70 <printf+0x1ac>
+     c48:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     c4c:	e5933000 	ldr	r3, [r3]
+     c50:	e6ef3073 	uxtb	r3, r3
+     c54:	e1a01003 	mov	r1, r3
+     c58:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     c5c:	ebffff3c 	bl	954 <putc>
+     c60:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     c64:	e2833004 	add	r3, r3, #4
+     c68:	e50b3018 	str	r3, [fp, #-24]	@ 0xffffffe8
+     c6c:	ea000010 	b	cb4 <printf+0x1f0>
+     c70:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     c74:	e3530025 	cmp	r3, #37	@ 0x25
+     c78:	1a000005 	bne	c94 <printf+0x1d0>
      c7c:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
      c80:	e6ef3073 	uxtb	r3, r3
      c84:	e1a01003 	mov	r1, r3
      c88:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
-     c8c:	ebffff27 	bl	930 <putc>
-     c90:	e3a03000 	mov	r3, #0
-     c94:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
-     c98:	e51b3010 	ldr	r3, [fp, #-16]
-     c9c:	e2833001 	add	r3, r3, #1
-     ca0:	e50b3010 	str	r3, [fp, #-16]
-     ca4:	e59b2004 	ldr	r2, [fp, #4]
-     ca8:	e51b3010 	ldr	r3, [fp, #-16]
-     cac:	e0823003 	add	r3, r2, r3
-     cb0:	e5d33000 	ldrb	r3, [r3]
-     cb4:	e3530000 	cmp	r3, #0
-     cb8:	1affff84 	bne	ad0 <printf+0x30>
-     cbc:	e1a00000 	nop			@ (mov r0, r0)
-     cc0:	e1a00000 	nop			@ (mov r0, r0)
-     cc4:	e24bd004 	sub	sp, fp, #4
-     cc8:	e8bd4800 	pop	{fp, lr}
-     ccc:	e28dd00c 	add	sp, sp, #12
-     cd0:	e12fff1e 	bx	lr
-     cd4:	000011b4 	.word	0x000011b4
+     c8c:	ebffff30 	bl	954 <putc>
+     c90:	ea000007 	b	cb4 <printf+0x1f0>
+     c94:	e3a01025 	mov	r1, #37	@ 0x25
+     c98:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     c9c:	ebffff2c 	bl	954 <putc>
+     ca0:	e51b301c 	ldr	r3, [fp, #-28]	@ 0xffffffe4
+     ca4:	e6ef3073 	uxtb	r3, r3
+     ca8:	e1a01003 	mov	r1, r3
+     cac:	e51b0024 	ldr	r0, [fp, #-36]	@ 0xffffffdc
+     cb0:	ebffff27 	bl	954 <putc>
+     cb4:	e3a03000 	mov	r3, #0
+     cb8:	e50b3014 	str	r3, [fp, #-20]	@ 0xffffffec
+     cbc:	e51b3010 	ldr	r3, [fp, #-16]
+     cc0:	e2833001 	add	r3, r3, #1
+     cc4:	e50b3010 	str	r3, [fp, #-16]
+     cc8:	e59b2004 	ldr	r2, [fp, #4]
+     ccc:	e51b3010 	ldr	r3, [fp, #-16]
+     cd0:	e0823003 	add	r3, r2, r3
+     cd4:	e5d33000 	ldrb	r3, [r3]
+     cd8:	e3530000 	cmp	r3, #0
+     cdc:	1affff84 	bne	af4 <printf+0x30>
+     ce0:	e1a00000 	nop			@ (mov r0, r0)
+     ce4:	e1a00000 	nop			@ (mov r0, r0)
+     ce8:	e24bd004 	sub	sp, fp, #4
+     cec:	e8bd4800 	pop	{fp, lr}
+     cf0:	e28dd00c 	add	sp, sp, #12
+     cf4:	e12fff1e 	bx	lr
+     cf8:	000011d8 	.word	0x000011d8
 
-00000cd8 <free>:
-     cd8:	e52db004 	push	{fp}		@ (str fp, [sp, #-4]!)
-     cdc:	e28db000 	add	fp, sp, #0
-     ce0:	e24dd014 	sub	sp, sp, #20
-     ce4:	e50b0010 	str	r0, [fp, #-16]
-     ce8:	e51b3010 	ldr	r3, [fp, #-16]
-     cec:	e2433008 	sub	r3, r3, #8
-     cf0:	e50b300c 	str	r3, [fp, #-12]
-     cf4:	e59f3154 	ldr	r3, [pc, #340]	@ e50 <free+0x178>
-     cf8:	e5933000 	ldr	r3, [r3]
-     cfc:	e50b3008 	str	r3, [fp, #-8]
-     d00:	ea000010 	b	d48 <free+0x70>
-     d04:	e51b3008 	ldr	r3, [fp, #-8]
-     d08:	e5933000 	ldr	r3, [r3]
-     d0c:	e51b2008 	ldr	r2, [fp, #-8]
-     d10:	e1520003 	cmp	r2, r3
-     d14:	3a000008 	bcc	d3c <free+0x64>
-     d18:	e51b200c 	ldr	r2, [fp, #-12]
-     d1c:	e51b3008 	ldr	r3, [fp, #-8]
-     d20:	e1520003 	cmp	r2, r3
-     d24:	8a000010 	bhi	d6c <free+0x94>
+00000cfc <free>:
+     cfc:	e52db004 	push	{fp}		@ (str fp, [sp, #-4]!)
+     d00:	e28db000 	add	fp, sp, #0
+     d04:	e24dd014 	sub	sp, sp, #20
+     d08:	e50b0010 	str	r0, [fp, #-16]
+     d0c:	e51b3010 	ldr	r3, [fp, #-16]
+     d10:	e2433008 	sub	r3, r3, #8
+     d14:	e50b300c 	str	r3, [fp, #-12]
+     d18:	e59f3154 	ldr	r3, [pc, #340]	@ e74 <free+0x178>
+     d1c:	e5933000 	ldr	r3, [r3]
+     d20:	e50b3008 	str	r3, [fp, #-8]
+     d24:	ea000010 	b	d6c <free+0x70>
      d28:	e51b3008 	ldr	r3, [fp, #-8]
      d2c:	e5933000 	ldr	r3, [r3]
-     d30:	e51b200c 	ldr	r2, [fp, #-12]
+     d30:	e51b2008 	ldr	r2, [fp, #-8]
      d34:	e1520003 	cmp	r2, r3
-     d38:	3a00000b 	bcc	d6c <free+0x94>
-     d3c:	e51b3008 	ldr	r3, [fp, #-8]
-     d40:	e5933000 	ldr	r3, [r3]
-     d44:	e50b3008 	str	r3, [fp, #-8]
-     d48:	e51b200c 	ldr	r2, [fp, #-12]
+     d38:	3a000008 	bcc	d60 <free+0x64>
+     d3c:	e51b200c 	ldr	r2, [fp, #-12]
+     d40:	e51b3008 	ldr	r3, [fp, #-8]
+     d44:	e1520003 	cmp	r2, r3
+     d48:	8a000010 	bhi	d90 <free+0x94>
      d4c:	e51b3008 	ldr	r3, [fp, #-8]
-     d50:	e1520003 	cmp	r2, r3
-     d54:	9affffea 	bls	d04 <free+0x2c>
-     d58:	e51b3008 	ldr	r3, [fp, #-8]
-     d5c:	e5933000 	ldr	r3, [r3]
-     d60:	e51b200c 	ldr	r2, [fp, #-12]
-     d64:	e1520003 	cmp	r2, r3
-     d68:	2affffe5 	bcs	d04 <free+0x2c>
-     d6c:	e51b300c 	ldr	r3, [fp, #-12]
-     d70:	e5933004 	ldr	r3, [r3, #4]
-     d74:	e1a03183 	lsl	r3, r3, #3
-     d78:	e51b200c 	ldr	r2, [fp, #-12]
-     d7c:	e0822003 	add	r2, r2, r3
-     d80:	e51b3008 	ldr	r3, [fp, #-8]
-     d84:	e5933000 	ldr	r3, [r3]
+     d50:	e5933000 	ldr	r3, [r3]
+     d54:	e51b200c 	ldr	r2, [fp, #-12]
+     d58:	e1520003 	cmp	r2, r3
+     d5c:	3a00000b 	bcc	d90 <free+0x94>
+     d60:	e51b3008 	ldr	r3, [fp, #-8]
+     d64:	e5933000 	ldr	r3, [r3]
+     d68:	e50b3008 	str	r3, [fp, #-8]
+     d6c:	e51b200c 	ldr	r2, [fp, #-12]
+     d70:	e51b3008 	ldr	r3, [fp, #-8]
+     d74:	e1520003 	cmp	r2, r3
+     d78:	9affffea 	bls	d28 <free+0x2c>
+     d7c:	e51b3008 	ldr	r3, [fp, #-8]
+     d80:	e5933000 	ldr	r3, [r3]
+     d84:	e51b200c 	ldr	r2, [fp, #-12]
      d88:	e1520003 	cmp	r2, r3
-     d8c:	1a00000d 	bne	dc8 <free+0xf0>
+     d8c:	2affffe5 	bcs	d28 <free+0x2c>
      d90:	e51b300c 	ldr	r3, [fp, #-12]
-     d94:	e5932004 	ldr	r2, [r3, #4]
-     d98:	e51b3008 	ldr	r3, [fp, #-8]
-     d9c:	e5933000 	ldr	r3, [r3]
-     da0:	e5933004 	ldr	r3, [r3, #4]
-     da4:	e0822003 	add	r2, r2, r3
-     da8:	e51b300c 	ldr	r3, [fp, #-12]
-     dac:	e5832004 	str	r2, [r3, #4]
-     db0:	e51b3008 	ldr	r3, [fp, #-8]
-     db4:	e5933000 	ldr	r3, [r3]
-     db8:	e5932000 	ldr	r2, [r3]
-     dbc:	e51b300c 	ldr	r3, [fp, #-12]
-     dc0:	e5832000 	str	r2, [r3]
-     dc4:	ea000003 	b	dd8 <free+0x100>
-     dc8:	e51b3008 	ldr	r3, [fp, #-8]
-     dcc:	e5932000 	ldr	r2, [r3]
-     dd0:	e51b300c 	ldr	r3, [fp, #-12]
-     dd4:	e5832000 	str	r2, [r3]
-     dd8:	e51b3008 	ldr	r3, [fp, #-8]
-     ddc:	e5933004 	ldr	r3, [r3, #4]
-     de0:	e1a03183 	lsl	r3, r3, #3
-     de4:	e51b2008 	ldr	r2, [fp, #-8]
-     de8:	e0823003 	add	r3, r2, r3
-     dec:	e51b200c 	ldr	r2, [fp, #-12]
-     df0:	e1520003 	cmp	r2, r3
-     df4:	1a00000b 	bne	e28 <free+0x150>
-     df8:	e51b3008 	ldr	r3, [fp, #-8]
-     dfc:	e5932004 	ldr	r2, [r3, #4]
-     e00:	e51b300c 	ldr	r3, [fp, #-12]
-     e04:	e5933004 	ldr	r3, [r3, #4]
-     e08:	e0822003 	add	r2, r2, r3
-     e0c:	e51b3008 	ldr	r3, [fp, #-8]
-     e10:	e5832004 	str	r2, [r3, #4]
-     e14:	e51b300c 	ldr	r3, [fp, #-12]
-     e18:	e5932000 	ldr	r2, [r3]
+     d94:	e5933004 	ldr	r3, [r3, #4]
+     d98:	e1a03183 	lsl	r3, r3, #3
+     d9c:	e51b200c 	ldr	r2, [fp, #-12]
+     da0:	e0822003 	add	r2, r2, r3
+     da4:	e51b3008 	ldr	r3, [fp, #-8]
+     da8:	e5933000 	ldr	r3, [r3]
+     dac:	e1520003 	cmp	r2, r3
+     db0:	1a00000d 	bne	dec <free+0xf0>
+     db4:	e51b300c 	ldr	r3, [fp, #-12]
+     db8:	e5932004 	ldr	r2, [r3, #4]
+     dbc:	e51b3008 	ldr	r3, [fp, #-8]
+     dc0:	e5933000 	ldr	r3, [r3]
+     dc4:	e5933004 	ldr	r3, [r3, #4]
+     dc8:	e0822003 	add	r2, r2, r3
+     dcc:	e51b300c 	ldr	r3, [fp, #-12]
+     dd0:	e5832004 	str	r2, [r3, #4]
+     dd4:	e51b3008 	ldr	r3, [fp, #-8]
+     dd8:	e5933000 	ldr	r3, [r3]
+     ddc:	e5932000 	ldr	r2, [r3]
+     de0:	e51b300c 	ldr	r3, [fp, #-12]
+     de4:	e5832000 	str	r2, [r3]
+     de8:	ea000003 	b	dfc <free+0x100>
+     dec:	e51b3008 	ldr	r3, [fp, #-8]
+     df0:	e5932000 	ldr	r2, [r3]
+     df4:	e51b300c 	ldr	r3, [fp, #-12]
+     df8:	e5832000 	str	r2, [r3]
+     dfc:	e51b3008 	ldr	r3, [fp, #-8]
+     e00:	e5933004 	ldr	r3, [r3, #4]
+     e04:	e1a03183 	lsl	r3, r3, #3
+     e08:	e51b2008 	ldr	r2, [fp, #-8]
+     e0c:	e0823003 	add	r3, r2, r3
+     e10:	e51b200c 	ldr	r2, [fp, #-12]
+     e14:	e1520003 	cmp	r2, r3
+     e18:	1a00000b 	bne	e4c <free+0x150>
      e1c:	e51b3008 	ldr	r3, [fp, #-8]
-     e20:	e5832000 	str	r2, [r3]
-     e24:	ea000002 	b	e34 <free+0x15c>
-     e28:	e51b3008 	ldr	r3, [fp, #-8]
-     e2c:	e51b200c 	ldr	r2, [fp, #-12]
-     e30:	e5832000 	str	r2, [r3]
-     e34:	e59f2014 	ldr	r2, [pc, #20]	@ e50 <free+0x178>
-     e38:	e51b3008 	ldr	r3, [fp, #-8]
-     e3c:	e5823000 	str	r3, [r2]
-     e40:	e1a00000 	nop			@ (mov r0, r0)
-     e44:	e28bd000 	add	sp, fp, #0
-     e48:	e49db004 	pop	{fp}		@ (ldr fp, [sp], #4)
-     e4c:	e12fff1e 	bx	lr
-     e50:	000011e0 	.word	0x000011e0
+     e20:	e5932004 	ldr	r2, [r3, #4]
+     e24:	e51b300c 	ldr	r3, [fp, #-12]
+     e28:	e5933004 	ldr	r3, [r3, #4]
+     e2c:	e0822003 	add	r2, r2, r3
+     e30:	e51b3008 	ldr	r3, [fp, #-8]
+     e34:	e5832004 	str	r2, [r3, #4]
+     e38:	e51b300c 	ldr	r3, [fp, #-12]
+     e3c:	e5932000 	ldr	r2, [r3]
+     e40:	e51b3008 	ldr	r3, [fp, #-8]
+     e44:	e5832000 	str	r2, [r3]
+     e48:	ea000002 	b	e58 <free+0x15c>
+     e4c:	e51b3008 	ldr	r3, [fp, #-8]
+     e50:	e51b200c 	ldr	r2, [fp, #-12]
+     e54:	e5832000 	str	r2, [r3]
+     e58:	e59f2014 	ldr	r2, [pc, #20]	@ e74 <free+0x178>
+     e5c:	e51b3008 	ldr	r3, [fp, #-8]
+     e60:	e5823000 	str	r3, [r2]
+     e64:	e1a00000 	nop			@ (mov r0, r0)
+     e68:	e28bd000 	add	sp, fp, #0
+     e6c:	e49db004 	pop	{fp}		@ (ldr fp, [sp], #4)
+     e70:	e12fff1e 	bx	lr
+     e74:	00001204 	.word	0x00001204
 
-00000e54 <morecore>:
-     e54:	e92d4800 	push	{fp, lr}
-     e58:	e28db004 	add	fp, sp, #4
-     e5c:	e24dd010 	sub	sp, sp, #16
-     e60:	e50b0010 	str	r0, [fp, #-16]
-     e64:	e51b3010 	ldr	r3, [fp, #-16]
-     e68:	e3530a01 	cmp	r3, #4096	@ 0x1000
-     e6c:	2a000001 	bcs	e78 <morecore+0x24>
-     e70:	e3a03a01 	mov	r3, #4096	@ 0x1000
-     e74:	e50b3010 	str	r3, [fp, #-16]
-     e78:	e51b3010 	ldr	r3, [fp, #-16]
-     e7c:	e1a03183 	lsl	r3, r3, #3
-     e80:	e1a00003 	mov	r0, r3
-     e84:	ebfffe73 	bl	858 <sbrk>
-     e88:	e50b0008 	str	r0, [fp, #-8]
-     e8c:	e51b3008 	ldr	r3, [fp, #-8]
-     e90:	e3730001 	cmn	r3, #1
-     e94:	1a000001 	bne	ea0 <morecore+0x4c>
-     e98:	e3a03000 	mov	r3, #0
-     e9c:	ea00000a 	b	ecc <morecore+0x78>
-     ea0:	e51b3008 	ldr	r3, [fp, #-8]
-     ea4:	e50b300c 	str	r3, [fp, #-12]
-     ea8:	e51b300c 	ldr	r3, [fp, #-12]
-     eac:	e51b2010 	ldr	r2, [fp, #-16]
-     eb0:	e5832004 	str	r2, [r3, #4]
-     eb4:	e51b300c 	ldr	r3, [fp, #-12]
-     eb8:	e2833008 	add	r3, r3, #8
-     ebc:	e1a00003 	mov	r0, r3
-     ec0:	ebffff84 	bl	cd8 <free>
-     ec4:	e59f300c 	ldr	r3, [pc, #12]	@ ed8 <morecore+0x84>
-     ec8:	e5933000 	ldr	r3, [r3]
-     ecc:	e1a00003 	mov	r0, r3
-     ed0:	e24bd004 	sub	sp, fp, #4
-     ed4:	e8bd8800 	pop	{fp, pc}
-     ed8:	000011e0 	.word	0x000011e0
+00000e78 <morecore>:
+     e78:	e92d4800 	push	{fp, lr}
+     e7c:	e28db004 	add	fp, sp, #4
+     e80:	e24dd010 	sub	sp, sp, #16
+     e84:	e50b0010 	str	r0, [fp, #-16]
+     e88:	e51b3010 	ldr	r3, [fp, #-16]
+     e8c:	e3530a01 	cmp	r3, #4096	@ 0x1000
+     e90:	2a000001 	bcs	e9c <morecore+0x24>
+     e94:	e3a03a01 	mov	r3, #4096	@ 0x1000
+     e98:	e50b3010 	str	r3, [fp, #-16]
+     e9c:	e51b3010 	ldr	r3, [fp, #-16]
+     ea0:	e1a03183 	lsl	r3, r3, #3
+     ea4:	e1a00003 	mov	r0, r3
+     ea8:	ebfffe6a 	bl	858 <sbrk>
+     eac:	e50b0008 	str	r0, [fp, #-8]
+     eb0:	e51b3008 	ldr	r3, [fp, #-8]
+     eb4:	e3730001 	cmn	r3, #1
+     eb8:	1a000001 	bne	ec4 <morecore+0x4c>
+     ebc:	e3a03000 	mov	r3, #0
+     ec0:	ea00000a 	b	ef0 <morecore+0x78>
+     ec4:	e51b3008 	ldr	r3, [fp, #-8]
+     ec8:	e50b300c 	str	r3, [fp, #-12]
+     ecc:	e51b300c 	ldr	r3, [fp, #-12]
+     ed0:	e51b2010 	ldr	r2, [fp, #-16]
+     ed4:	e5832004 	str	r2, [r3, #4]
+     ed8:	e51b300c 	ldr	r3, [fp, #-12]
+     edc:	e2833008 	add	r3, r3, #8
+     ee0:	e1a00003 	mov	r0, r3
+     ee4:	ebffff84 	bl	cfc <free>
+     ee8:	e59f300c 	ldr	r3, [pc, #12]	@ efc <morecore+0x84>
+     eec:	e5933000 	ldr	r3, [r3]
+     ef0:	e1a00003 	mov	r0, r3
+     ef4:	e24bd004 	sub	sp, fp, #4
+     ef8:	e8bd8800 	pop	{fp, pc}
+     efc:	00001204 	.word	0x00001204
 
-00000edc <malloc>:
-     edc:	e92d4800 	push	{fp, lr}
-     ee0:	e28db004 	add	fp, sp, #4
-     ee4:	e24dd018 	sub	sp, sp, #24
-     ee8:	e50b0018 	str	r0, [fp, #-24]	@ 0xffffffe8
-     eec:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
-     ef0:	e2833007 	add	r3, r3, #7
-     ef4:	e1a031a3 	lsr	r3, r3, #3
-     ef8:	e2833001 	add	r3, r3, #1
-     efc:	e50b3010 	str	r3, [fp, #-16]
-     f00:	e59f3134 	ldr	r3, [pc, #308]	@ 103c <malloc+0x160>
-     f04:	e5933000 	ldr	r3, [r3]
-     f08:	e50b300c 	str	r3, [fp, #-12]
-     f0c:	e51b300c 	ldr	r3, [fp, #-12]
-     f10:	e3530000 	cmp	r3, #0
-     f14:	1a00000b 	bne	f48 <malloc+0x6c>
-     f18:	e59f3120 	ldr	r3, [pc, #288]	@ 1040 <malloc+0x164>
-     f1c:	e50b300c 	str	r3, [fp, #-12]
-     f20:	e59f2114 	ldr	r2, [pc, #276]	@ 103c <malloc+0x160>
-     f24:	e51b300c 	ldr	r3, [fp, #-12]
-     f28:	e5823000 	str	r3, [r2]
-     f2c:	e59f3108 	ldr	r3, [pc, #264]	@ 103c <malloc+0x160>
-     f30:	e5933000 	ldr	r3, [r3]
-     f34:	e59f2104 	ldr	r2, [pc, #260]	@ 1040 <malloc+0x164>
-     f38:	e5823000 	str	r3, [r2]
-     f3c:	e59f30fc 	ldr	r3, [pc, #252]	@ 1040 <malloc+0x164>
-     f40:	e3a02000 	mov	r2, #0
-     f44:	e5832004 	str	r2, [r3, #4]
+00000f00 <malloc>:
+     f00:	e92d4800 	push	{fp, lr}
+     f04:	e28db004 	add	fp, sp, #4
+     f08:	e24dd018 	sub	sp, sp, #24
+     f0c:	e50b0018 	str	r0, [fp, #-24]	@ 0xffffffe8
+     f10:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
+     f14:	e2833007 	add	r3, r3, #7
+     f18:	e1a031a3 	lsr	r3, r3, #3
+     f1c:	e2833001 	add	r3, r3, #1
+     f20:	e50b3010 	str	r3, [fp, #-16]
+     f24:	e59f3134 	ldr	r3, [pc, #308]	@ 1060 <malloc+0x160>
+     f28:	e5933000 	ldr	r3, [r3]
+     f2c:	e50b300c 	str	r3, [fp, #-12]
+     f30:	e51b300c 	ldr	r3, [fp, #-12]
+     f34:	e3530000 	cmp	r3, #0
+     f38:	1a00000b 	bne	f6c <malloc+0x6c>
+     f3c:	e59f3120 	ldr	r3, [pc, #288]	@ 1064 <malloc+0x164>
+     f40:	e50b300c 	str	r3, [fp, #-12]
+     f44:	e59f2114 	ldr	r2, [pc, #276]	@ 1060 <malloc+0x160>
      f48:	e51b300c 	ldr	r3, [fp, #-12]
-     f4c:	e5933000 	ldr	r3, [r3]
-     f50:	e50b3008 	str	r3, [fp, #-8]
-     f54:	e51b3008 	ldr	r3, [fp, #-8]
-     f58:	e5933004 	ldr	r3, [r3, #4]
-     f5c:	e51b2010 	ldr	r2, [fp, #-16]
-     f60:	e1520003 	cmp	r2, r3
-     f64:	8a00001e 	bhi	fe4 <malloc+0x108>
-     f68:	e51b3008 	ldr	r3, [fp, #-8]
-     f6c:	e5933004 	ldr	r3, [r3, #4]
-     f70:	e51b2010 	ldr	r2, [fp, #-16]
-     f74:	e1520003 	cmp	r2, r3
-     f78:	1a000004 	bne	f90 <malloc+0xb4>
-     f7c:	e51b3008 	ldr	r3, [fp, #-8]
-     f80:	e5932000 	ldr	r2, [r3]
-     f84:	e51b300c 	ldr	r3, [fp, #-12]
-     f88:	e5832000 	str	r2, [r3]
-     f8c:	ea00000e 	b	fcc <malloc+0xf0>
-     f90:	e51b3008 	ldr	r3, [fp, #-8]
-     f94:	e5932004 	ldr	r2, [r3, #4]
-     f98:	e51b3010 	ldr	r3, [fp, #-16]
-     f9c:	e0422003 	sub	r2, r2, r3
+     f4c:	e5823000 	str	r3, [r2]
+     f50:	e59f3108 	ldr	r3, [pc, #264]	@ 1060 <malloc+0x160>
+     f54:	e5933000 	ldr	r3, [r3]
+     f58:	e59f2104 	ldr	r2, [pc, #260]	@ 1064 <malloc+0x164>
+     f5c:	e5823000 	str	r3, [r2]
+     f60:	e59f30fc 	ldr	r3, [pc, #252]	@ 1064 <malloc+0x164>
+     f64:	e3a02000 	mov	r2, #0
+     f68:	e5832004 	str	r2, [r3, #4]
+     f6c:	e51b300c 	ldr	r3, [fp, #-12]
+     f70:	e5933000 	ldr	r3, [r3]
+     f74:	e50b3008 	str	r3, [fp, #-8]
+     f78:	e51b3008 	ldr	r3, [fp, #-8]
+     f7c:	e5933004 	ldr	r3, [r3, #4]
+     f80:	e51b2010 	ldr	r2, [fp, #-16]
+     f84:	e1520003 	cmp	r2, r3
+     f88:	8a00001e 	bhi	1008 <malloc+0x108>
+     f8c:	e51b3008 	ldr	r3, [fp, #-8]
+     f90:	e5933004 	ldr	r3, [r3, #4]
+     f94:	e51b2010 	ldr	r2, [fp, #-16]
+     f98:	e1520003 	cmp	r2, r3
+     f9c:	1a000004 	bne	fb4 <malloc+0xb4>
      fa0:	e51b3008 	ldr	r3, [fp, #-8]
-     fa4:	e5832004 	str	r2, [r3, #4]
-     fa8:	e51b3008 	ldr	r3, [fp, #-8]
-     fac:	e5933004 	ldr	r3, [r3, #4]
-     fb0:	e1a03183 	lsl	r3, r3, #3
-     fb4:	e51b2008 	ldr	r2, [fp, #-8]
-     fb8:	e0823003 	add	r3, r2, r3
-     fbc:	e50b3008 	str	r3, [fp, #-8]
-     fc0:	e51b3008 	ldr	r3, [fp, #-8]
-     fc4:	e51b2010 	ldr	r2, [fp, #-16]
+     fa4:	e5932000 	ldr	r2, [r3]
+     fa8:	e51b300c 	ldr	r3, [fp, #-12]
+     fac:	e5832000 	str	r2, [r3]
+     fb0:	ea00000e 	b	ff0 <malloc+0xf0>
+     fb4:	e51b3008 	ldr	r3, [fp, #-8]
+     fb8:	e5932004 	ldr	r2, [r3, #4]
+     fbc:	e51b3010 	ldr	r3, [fp, #-16]
+     fc0:	e0422003 	sub	r2, r2, r3
+     fc4:	e51b3008 	ldr	r3, [fp, #-8]
      fc8:	e5832004 	str	r2, [r3, #4]
-     fcc:	e59f2068 	ldr	r2, [pc, #104]	@ 103c <malloc+0x160>
-     fd0:	e51b300c 	ldr	r3, [fp, #-12]
-     fd4:	e5823000 	str	r3, [r2]
-     fd8:	e51b3008 	ldr	r3, [fp, #-8]
-     fdc:	e2833008 	add	r3, r3, #8
-     fe0:	ea000012 	b	1030 <malloc+0x154>
-     fe4:	e59f3050 	ldr	r3, [pc, #80]	@ 103c <malloc+0x160>
-     fe8:	e5933000 	ldr	r3, [r3]
-     fec:	e51b2008 	ldr	r2, [fp, #-8]
-     ff0:	e1520003 	cmp	r2, r3
-     ff4:	1a000007 	bne	1018 <malloc+0x13c>
-     ff8:	e51b0010 	ldr	r0, [fp, #-16]
-     ffc:	ebffff94 	bl	e54 <morecore>
-    1000:	e50b0008 	str	r0, [fp, #-8]
-    1004:	e51b3008 	ldr	r3, [fp, #-8]
-    1008:	e3530000 	cmp	r3, #0
-    100c:	1a000001 	bne	1018 <malloc+0x13c>
-    1010:	e3a03000 	mov	r3, #0
-    1014:	ea000005 	b	1030 <malloc+0x154>
-    1018:	e51b3008 	ldr	r3, [fp, #-8]
-    101c:	e50b300c 	str	r3, [fp, #-12]
-    1020:	e51b3008 	ldr	r3, [fp, #-8]
-    1024:	e5933000 	ldr	r3, [r3]
-    1028:	e50b3008 	str	r3, [fp, #-8]
-    102c:	eaffffc8 	b	f54 <malloc+0x78>
-    1030:	e1a00003 	mov	r0, r3
-    1034:	e24bd004 	sub	sp, fp, #4
-    1038:	e8bd8800 	pop	{fp, pc}
-    103c:	000011e0 	.word	0x000011e0
-    1040:	000011d8 	.word	0x000011d8
+     fcc:	e51b3008 	ldr	r3, [fp, #-8]
+     fd0:	e5933004 	ldr	r3, [r3, #4]
+     fd4:	e1a03183 	lsl	r3, r3, #3
+     fd8:	e51b2008 	ldr	r2, [fp, #-8]
+     fdc:	e0823003 	add	r3, r2, r3
+     fe0:	e50b3008 	str	r3, [fp, #-8]
+     fe4:	e51b3008 	ldr	r3, [fp, #-8]
+     fe8:	e51b2010 	ldr	r2, [fp, #-16]
+     fec:	e5832004 	str	r2, [r3, #4]
+     ff0:	e59f2068 	ldr	r2, [pc, #104]	@ 1060 <malloc+0x160>
+     ff4:	e51b300c 	ldr	r3, [fp, #-12]
+     ff8:	e5823000 	str	r3, [r2]
+     ffc:	e51b3008 	ldr	r3, [fp, #-8]
+    1000:	e2833008 	add	r3, r3, #8
+    1004:	ea000012 	b	1054 <malloc+0x154>
+    1008:	e59f3050 	ldr	r3, [pc, #80]	@ 1060 <malloc+0x160>
+    100c:	e5933000 	ldr	r3, [r3]
+    1010:	e51b2008 	ldr	r2, [fp, #-8]
+    1014:	e1520003 	cmp	r2, r3
+    1018:	1a000007 	bne	103c <malloc+0x13c>
+    101c:	e51b0010 	ldr	r0, [fp, #-16]
+    1020:	ebffff94 	bl	e78 <morecore>
+    1024:	e50b0008 	str	r0, [fp, #-8]
+    1028:	e51b3008 	ldr	r3, [fp, #-8]
+    102c:	e3530000 	cmp	r3, #0
+    1030:	1a000001 	bne	103c <malloc+0x13c>
+    1034:	e3a03000 	mov	r3, #0
+    1038:	ea000005 	b	1054 <malloc+0x154>
+    103c:	e51b3008 	ldr	r3, [fp, #-8]
+    1040:	e50b300c 	str	r3, [fp, #-12]
+    1044:	e51b3008 	ldr	r3, [fp, #-8]
+    1048:	e5933000 	ldr	r3, [r3]
+    104c:	e50b3008 	str	r3, [fp, #-8]
+    1050:	eaffffc8 	b	f78 <malloc+0x78>
+    1054:	e1a00003 	mov	r0, r3
+    1058:	e24bd004 	sub	sp, fp, #4
+    105c:	e8bd8800 	pop	{fp, pc}
+    1060:	00001204 	.word	0x00001204
+    1064:	000011fc 	.word	0x000011fc
 
-00001044 <__udivsi3>:
-    1044:	e2512001 	subs	r2, r1, #1
-    1048:	012fff1e 	bxeq	lr
-    104c:	3a000036 	bcc	112c <__udivsi3+0xe8>
-    1050:	e1500001 	cmp	r0, r1
-    1054:	9a000022 	bls	10e4 <__udivsi3+0xa0>
-    1058:	e1110002 	tst	r1, r2
-    105c:	0a000023 	beq	10f0 <__udivsi3+0xac>
-    1060:	e311020e 	tst	r1, #-536870912	@ 0xe0000000
-    1064:	01a01181 	lsleq	r1, r1, #3
-    1068:	03a03008 	moveq	r3, #8
-    106c:	13a03001 	movne	r3, #1
-    1070:	e3510201 	cmp	r1, #268435456	@ 0x10000000
-    1074:	31510000 	cmpcc	r1, r0
-    1078:	31a01201 	lslcc	r1, r1, #4
-    107c:	31a03203 	lslcc	r3, r3, #4
-    1080:	3afffffa 	bcc	1070 <__udivsi3+0x2c>
-    1084:	e3510102 	cmp	r1, #-2147483648	@ 0x80000000
-    1088:	31510000 	cmpcc	r1, r0
-    108c:	31a01081 	lslcc	r1, r1, #1
-    1090:	31a03083 	lslcc	r3, r3, #1
-    1094:	3afffffa 	bcc	1084 <__udivsi3+0x40>
-    1098:	e3a02000 	mov	r2, #0
-    109c:	e1500001 	cmp	r0, r1
-    10a0:	20400001 	subcs	r0, r0, r1
-    10a4:	21822003 	orrcs	r2, r2, r3
-    10a8:	e15000a1 	cmp	r0, r1, lsr #1
-    10ac:	204000a1 	subcs	r0, r0, r1, lsr #1
-    10b0:	218220a3 	orrcs	r2, r2, r3, lsr #1
-    10b4:	e1500121 	cmp	r0, r1, lsr #2
-    10b8:	20400121 	subcs	r0, r0, r1, lsr #2
-    10bc:	21822123 	orrcs	r2, r2, r3, lsr #2
-    10c0:	e15001a1 	cmp	r0, r1, lsr #3
-    10c4:	204001a1 	subcs	r0, r0, r1, lsr #3
-    10c8:	218221a3 	orrcs	r2, r2, r3, lsr #3
-    10cc:	e3500000 	cmp	r0, #0
-    10d0:	11b03223 	lsrsne	r3, r3, #4
-    10d4:	11a01221 	lsrne	r1, r1, #4
-    10d8:	1affffef 	bne	109c <__udivsi3+0x58>
-    10dc:	e1a00002 	mov	r0, r2
-    10e0:	e12fff1e 	bx	lr
-    10e4:	03a00001 	moveq	r0, #1
-    10e8:	13a00000 	movne	r0, #0
-    10ec:	e12fff1e 	bx	lr
-    10f0:	e3510801 	cmp	r1, #65536	@ 0x10000
-    10f4:	21a01821 	lsrcs	r1, r1, #16
-    10f8:	23a02010 	movcs	r2, #16
-    10fc:	33a02000 	movcc	r2, #0
-    1100:	e3510c01 	cmp	r1, #256	@ 0x100
-    1104:	21a01421 	lsrcs	r1, r1, #8
-    1108:	22822008 	addcs	r2, r2, #8
-    110c:	e3510010 	cmp	r1, #16
-    1110:	21a01221 	lsrcs	r1, r1, #4
-    1114:	22822004 	addcs	r2, r2, #4
-    1118:	e3510004 	cmp	r1, #4
-    111c:	82822003 	addhi	r2, r2, #3
-    1120:	908220a1 	addls	r2, r2, r1, lsr #1
-    1124:	e1a00230 	lsr	r0, r0, r2
-    1128:	e12fff1e 	bx	lr
-    112c:	e3500000 	cmp	r0, #0
-    1130:	13e00000 	mvnne	r0, #0
-    1134:	ea000007 	b	1158 <__aeabi_idiv0>
+00001068 <__udivsi3>:
+    1068:	e2512001 	subs	r2, r1, #1
+    106c:	012fff1e 	bxeq	lr
+    1070:	3a000036 	bcc	1150 <__udivsi3+0xe8>
+    1074:	e1500001 	cmp	r0, r1
+    1078:	9a000022 	bls	1108 <__udivsi3+0xa0>
+    107c:	e1110002 	tst	r1, r2
+    1080:	0a000023 	beq	1114 <__udivsi3+0xac>
+    1084:	e311020e 	tst	r1, #-536870912	@ 0xe0000000
+    1088:	01a01181 	lsleq	r1, r1, #3
+    108c:	03a03008 	moveq	r3, #8
+    1090:	13a03001 	movne	r3, #1
+    1094:	e3510201 	cmp	r1, #268435456	@ 0x10000000
+    1098:	31510000 	cmpcc	r1, r0
+    109c:	31a01201 	lslcc	r1, r1, #4
+    10a0:	31a03203 	lslcc	r3, r3, #4
+    10a4:	3afffffa 	bcc	1094 <__udivsi3+0x2c>
+    10a8:	e3510102 	cmp	r1, #-2147483648	@ 0x80000000
+    10ac:	31510000 	cmpcc	r1, r0
+    10b0:	31a01081 	lslcc	r1, r1, #1
+    10b4:	31a03083 	lslcc	r3, r3, #1
+    10b8:	3afffffa 	bcc	10a8 <__udivsi3+0x40>
+    10bc:	e3a02000 	mov	r2, #0
+    10c0:	e1500001 	cmp	r0, r1
+    10c4:	20400001 	subcs	r0, r0, r1
+    10c8:	21822003 	orrcs	r2, r2, r3
+    10cc:	e15000a1 	cmp	r0, r1, lsr #1
+    10d0:	204000a1 	subcs	r0, r0, r1, lsr #1
+    10d4:	218220a3 	orrcs	r2, r2, r3, lsr #1
+    10d8:	e1500121 	cmp	r0, r1, lsr #2
+    10dc:	20400121 	subcs	r0, r0, r1, lsr #2
+    10e0:	21822123 	orrcs	r2, r2, r3, lsr #2
+    10e4:	e15001a1 	cmp	r0, r1, lsr #3
+    10e8:	204001a1 	subcs	r0, r0, r1, lsr #3
+    10ec:	218221a3 	orrcs	r2, r2, r3, lsr #3
+    10f0:	e3500000 	cmp	r0, #0
+    10f4:	11b03223 	lsrsne	r3, r3, #4
+    10f8:	11a01221 	lsrne	r1, r1, #4
+    10fc:	1affffef 	bne	10c0 <__udivsi3+0x58>
+    1100:	e1a00002 	mov	r0, r2
+    1104:	e12fff1e 	bx	lr
+    1108:	03a00001 	moveq	r0, #1
+    110c:	13a00000 	movne	r0, #0
+    1110:	e12fff1e 	bx	lr
+    1114:	e3510801 	cmp	r1, #65536	@ 0x10000
+    1118:	21a01821 	lsrcs	r1, r1, #16
+    111c:	23a02010 	movcs	r2, #16
+    1120:	33a02000 	movcc	r2, #0
+    1124:	e3510c01 	cmp	r1, #256	@ 0x100
+    1128:	21a01421 	lsrcs	r1, r1, #8
+    112c:	22822008 	addcs	r2, r2, #8
+    1130:	e3510010 	cmp	r1, #16
+    1134:	21a01221 	lsrcs	r1, r1, #4
+    1138:	22822004 	addcs	r2, r2, #4
+    113c:	e3510004 	cmp	r1, #4
+    1140:	82822003 	addhi	r2, r2, #3
+    1144:	908220a1 	addls	r2, r2, r1, lsr #1
+    1148:	e1a00230 	lsr	r0, r0, r2
+    114c:	e12fff1e 	bx	lr
+    1150:	e3500000 	cmp	r0, #0
+    1154:	13e00000 	mvnne	r0, #0
+    1158:	ea000007 	b	117c <__aeabi_idiv0>
 
-00001138 <__aeabi_uidivmod>:
-    1138:	e3510000 	cmp	r1, #0
-    113c:	0afffffa 	beq	112c <__udivsi3+0xe8>
-    1140:	e92d4003 	push	{r0, r1, lr}
-    1144:	ebffffbe 	bl	1044 <__udivsi3>
-    1148:	e8bd4006 	pop	{r1, r2, lr}
-    114c:	e0030092 	mul	r3, r2, r0
-    1150:	e0411003 	sub	r1, r1, r3
-    1154:	e12fff1e 	bx	lr
+0000115c <__aeabi_uidivmod>:
+    115c:	e3510000 	cmp	r1, #0
+    1160:	0afffffa 	beq	1150 <__udivsi3+0xe8>
+    1164:	e92d4003 	push	{r0, r1, lr}
+    1168:	ebffffbe 	bl	1068 <__udivsi3>
+    116c:	e8bd4006 	pop	{r1, r2, lr}
+    1170:	e0030092 	mul	r3, r2, r0
+    1174:	e0411003 	sub	r1, r1, r3
+    1178:	e12fff1e 	bx	lr
 
-00001158 <__aeabi_idiv0>:
-    1158:	e12fff1e 	bx	lr
+0000117c <__aeabi_idiv0>:
+    117c:	e12fff1e 	bx	lr

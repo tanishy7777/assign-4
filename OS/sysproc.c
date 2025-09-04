@@ -5,6 +5,7 @@
 #include "memlayout.h"
 #include "mmu.h"
 #include "proc.h"
+#include "pstat.h"
 
 int sys_fork(void)
 {
@@ -126,4 +127,11 @@ int sys_setticket(void) {
     }
 
     return setticket(tickets,pid);
+}
+
+int sys_getpinfo(void) {
+    struct pstat *ps;
+    if (argptr(0, (char**) &ps, sizeof(*ps)) < 0)
+        return -1;
+    return getpinfo(ps);
 }

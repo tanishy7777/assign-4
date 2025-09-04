@@ -92,6 +92,9 @@ struct proc *hold_lottery(int total_tickets) {
     int accumulator = 0;
     struct proc *p;
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
+        if(p-> state == SLEEPING){
+            proc_stat.statp.boostsleft[p - ptable.proc]++;
+        }
         if(p->state != RUNNABLE) {
             continue;
         }
@@ -126,10 +129,6 @@ struct proc* lottery(){
             if(proc_stat.statp.boostsleft[p - ptable.proc] > 0){
                 total_tickets += proc_stat.statp.tickets[p - ptable.proc];
             }
-        }
-
-        if(p-> state == SLEEPING){
-            proc_stat.statp.boostsleft[p - ptable.proc]++;
         }
     }
     if(total_tickets <= 0){
@@ -755,5 +754,24 @@ int setticket(int tickets,int pid) {
       
     release(&proc_stat.lock);
     cprintf("Process with pid : %d now has %d tickets\n", pid, tickets);
+    return 0;
+}
+
+int getpinfo(struct pstat *procstat) {
+    if (procstat == NULL) {
+        cprintf("pstate invalid");
+        return -1;
+    }
+
+    procstat = &(proc_stat.statp);
+    cprintf("Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
+    for(int i=0; i<NPROC; i++){
+        if(proc_stat.statp.inuse[i] == 0) {
+            continue;
+        }
+        cprintf("%d\t%d\t\t%d\t\t%d\t\t%d\n", proc_stat.statp.inuse[i], proc_stat.statp.pid[i], proc_stat.statp.tickets[i], proc_stat.statp.runticks[i], proc_stat.statp.boostsleft[i]);
+
+    }
+
     return 0;
 }

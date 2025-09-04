@@ -23,3 +23,4 @@
 #define SYS_disproc 22
 #define SYS_srand  23
 #define SYS_setticket 24
+#define SYS_getpinfo 25

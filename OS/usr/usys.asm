@@ -267,3 +267,14 @@ Disassembly of section .text:
  354:	ef000000 	svc	0x00000000
  358:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
  35c:	e12fff1e 	bx	lr
+
+00000360 <getpinfo>:
+ 360:	e52d4004 	push	{r4}		@ (str r4, [sp, #-4]!)
+ 364:	e1a04003 	mov	r4, r3
+ 368:	e1a03002 	mov	r3, r2
+ 36c:	e1a02001 	mov	r2, r1
+ 370:	e1a01000 	mov	r1, r0
+ 374:	e3a00019 	mov	r0, #25
+ 378:	ef000000 	svc	0x00000000
+ 37c:	e49d4004 	pop	{r4}		@ (ldr r4, [sp], #4)
+ 380:	e12fff1e 	bx	lr

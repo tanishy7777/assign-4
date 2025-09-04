@@ -45,11 +45,11 @@ main(int argc, char *argv[])
     sleep(TICKS);
 
     struct pstat ps;
-//    if (getpinfo(&ps) < 0) {
-//        printf(1, "getpinfo failed\n");
-//        exit();
-//    }
-//    printf(1, "getpinfo executed\n");
+    if (getpinfo(&ps) < 0) {
+        printf(1, "getpinfo failed\n");
+        exit();
+    }
+    printf(1, "getpinfo executed\n");
     int a_runt = 0, b_runt = 0;
     printf(1, "Inuse\tPID\t\tTickets\t\tScheduled\tBoosts Left\n");
     for(int i=0; i<NPROC; i++){

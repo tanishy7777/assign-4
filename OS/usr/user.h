@@ -1,4 +1,5 @@
 struct stat;
+struct pstat;
 
 // system calls
 int fork(void);
@@ -25,6 +26,7 @@ int uptime(void);
 void disproc(void);
 void srand(uint);
 void setticket(int, int);
+int getpinfo(struct pstat*);
 
 // ulib.c
 int stat(char*, struct stat*);

@@ -18,6 +18,7 @@ struct pipe;
 struct proc;
 struct spinlock;
 struct stat;
+struct pstat;
 struct superblock;
 struct trapframe;
 
@@ -141,7 +142,8 @@ void            wakeup(void*);
 void            yield(void);
 void            disproc(void);
 void            srand(uint);
-int            setticket(int,int);
+int             setticket(int,int);
+int             getpinfo(struct pstat*);
 
 // swtch.S
 void            swtch(struct context**, struct context*);

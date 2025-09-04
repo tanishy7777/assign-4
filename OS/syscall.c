@@ -117,6 +117,7 @@ extern int sys_uptime(void);
 extern int sys_disproc(void);
 extern int sys_srand(void);
 extern int sys_setticket(void);
+extern int sys_getpinfo(void);
 
 static int (*syscalls[])(void) = {
         [SYS_fork]    sys_fork,
@@ -143,6 +144,7 @@ static int (*syscalls[])(void) = {
         [SYS_disproc] sys_disproc,
         [SYS_srand]   sys_srand,
         [SYS_setticket] sys_setticket,
+        [SYS_getpinfo] sys_getpinfo,
 };
 
 void syscall(void)
