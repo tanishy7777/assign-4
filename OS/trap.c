@@ -22,6 +22,12 @@ void irq_handler (struct trapframe *r)
     }
 
     pic_dispatch (r);
+
+    if (proc != NULL && proc->killed) {
+        if ((r->spsr & MODE_MASK) == USR_MODE) {
+            exit();
+        }
+    }
 }
 
 // trap routine
