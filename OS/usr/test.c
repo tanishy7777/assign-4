@@ -56,12 +56,12 @@ main(int argc, char *argv[])
                ps.runticks[i], ps.boostsleft[i]);
     }
 
-    if (a_runt > 0) {
+    if (b_runt > 0) {
         float ratio = (float)a_runt / (float)b_runt;
         printf(1, "observed ratio A/B = %d.%d (expected ~4.0)\n",
                (int)ratio, (int)((ratio - (int)ratio) * 100));
     } else {
-        printf(1, "A ran 0 ticks (something wrong)\n");
+        printf(1, "B ran 0 ticks (something wrong)\n");
     }
 
     // forcibly kill children

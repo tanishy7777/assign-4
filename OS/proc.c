@@ -90,9 +90,10 @@ struct proc *hold_lottery(int total_tickets) {
     uint random_number = rand();    // This number is between 0->4 billion
     uint winner_ticket_number = random_number % total_tickets; // Ensure that it is less than total number of tickets.
     int accumulator = 0;
-    struct proc *p;
+    struct proc *p, *ret = 0;
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
         if(p-> state == SLEEPING){
+            cprintf("BOOSTING: %d\n", p->pid);
             proc_stat.statp.boostsleft[p - ptable.proc]++;
         }
         if(p->state != RUNNABLE) {
@@ -104,12 +105,12 @@ struct proc *hold_lottery(int total_tickets) {
             accumulator += proc_stat.statp.tickets[index];
             proc_stat.statp.boostsleft[index]--;
         }
-        if(accumulator > winner_ticket_number) {
+        if(accumulator > winner_ticket_number && ret == 0) {
             proc_stat.statp.runticks[index]++;
-            return p;
+            ret = p;
         }
     }
-    return 0;
+    return ret;
 
     // pick the winning process from ptable.
     // return winner.
@@ -124,7 +125,7 @@ struct proc* lottery(){
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
         // cprintf("Process %d state %d\n", p->pid, p->state);
         if(p->state == RUNNABLE) {
-            cprintf("Process %d with %d tickets\n", p->pid, proc_stat.statp.tickets[p - ptable.proc]);
+            cprintf("Process %d with %d tickets and %d boosts\n", p->pid, proc_stat.statp.tickets[p - ptable.proc], proc_stat.statp.boostsleft[p - ptable.proc]);
             total_tickets += proc_stat.statp.tickets[p - ptable.proc];
             if(proc_stat.statp.boostsleft[p - ptable.proc] > 0){
                 total_tickets += proc_stat.statp.tickets[p - ptable.proc];

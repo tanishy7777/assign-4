@@ -159,7 +159,7 @@ Disassembly of section .text:
      25c:	e51b3018 	ldr	r3, [fp, #-24]	@ 0xffffffe8
      260:	e353003f 	cmp	r3, #63	@ 0x3f
      264:	daffffab 	ble	118 <main+0x118>
-     268:	e51b3010 	ldr	r3, [fp, #-16]
+     268:	e51b3014 	ldr	r3, [fp, #-20]	@ 0xffffffec
      26c:	e3530000 	cmp	r3, #0
      270:	da000023 	ble	304 <main+0x304>
      274:	e51b0010 	ldr	r0, [fp, #-16]
