@@ -24,3 +24,14 @@
 #define SYS_srand  23
 #define SYS_setticket 24
 #define SYS_getpinfo 25
+///////////////// New syscalls ///////////////
+#define SYS_thread_create 26
+#define SYS_thread_exit 27
+#define SYS_thread_join 28
+#define SYS_waitpid             29
+#define SYS_barrier_init        30
+#define SYS_barrier_check       31
+#define SYS_sleepChan           32
+#define SYS_getChannel          33
+#define SYS_sigChan             34
+#define SYS_sigOneChan          35
